@@ -28,9 +28,7 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 
 ### Linguagens e ferramentas
 
-<img src="https://skillicons.dev/icons?i=ts,nodejs,python,postgres,mysql,sqlite,docker,git,github&theme=dark" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git e GitHub" />
-<br/>
-<img src="./assets/stack-extra.svg" height="48" alt="n8n, Claude Code, MCP e Jira" />
+<img src="https://skillicons.dev/icons?i=ts,nodejs,python,postgres,mysql,sqlite,docker,git,github&theme=dark" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git e GitHub" /><br/><img src="./assets/stack-extra.svg" height="48" alt="n8n, Claude Code, MCP e Jira" />
 
 ---
 
