@@ -1,9 +1,10 @@
-<img src="./assets/hero.svg" width="100%" alt="Rafael Porto Cortes, Backend Developer. APIs, integrações e IA aplicada com TypeScript e Node.js." />
+## Rafael Porto Cortes
 
-<p>
-  <a href="https://www.linkedin.com/in/rafael-porto-543bba397">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="https://rafael-porto-dev.vercel.app/">Portfólio</a>
-</p>
+Backend Developer · TypeScript e Node.js
+
+[LinkedIn](https://www.linkedin.com/in/rafael-porto-543bba397) · [Portfólio](https://rafael-porto-dev.vercel.app/)
+
+---
 
 ### Sobre
 
@@ -19,9 +20,7 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 
 ### Destaque
 
-<img src="./assets/autocare.svg" width="100%" alt="1º lugar no Startup Weekend Anápolis com a AutoCare: 72 horas de imersão e mais de 30 entrevistas." />
-
-Participei da validação da AutoCare e apoiei a construção do MVP durante a imersão.
+**1º lugar no Startup Weekend Anápolis** com a AutoCare, solução de manutenção preventiva de veículos. Em 72 horas de imersão, participei da validação da ideia, com mais de 30 entrevistas, e apoiei a construção do MVP.
 
 ### Projetos
 
@@ -30,6 +29,7 @@ Participei da validação da AutoCare e apoiei a construção do MVP durante a i
 
 ### Stack
 
-<img src="https://skillicons.dev/icons?i=ts,nodejs,nestjs,python,flask,postgres,mysql,git,cloudflare&theme=dark" alt="TypeScript, Node.js, NestJS, Python, Flask, PostgreSQL, MySQL, Git e Cloudflare" />
-
-Também: Railway, n8n, Make, OpenAI API, Claude Code e MCP.
+**Linguagens e backend:** TypeScript, JavaScript, Python, Node.js, NestJS, Flask  
+**Dados:** PostgreSQL, MySQL, SQLite  
+**Ferramentas:** Git, GitHub, Railway, Cloudflare  
+**Automação e IA:** n8n, Make, Webhooks, OpenAI API, Claude Code, MCP
