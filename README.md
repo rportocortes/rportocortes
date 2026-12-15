@@ -24,11 +24,6 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 - **Startup Weekend Anápolis:** 1º lugar com o time da AutoCare, uma solução de manutenção preventiva de veículos. Contribuí com a validação da ideia, o desenvolvimento do MVP e a apresentação do projeto em 72 horas de imersão ([ver post no LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7457610548852035584/)).
 - **Desenvolvimento com IA:** na Engrenagem Digital, trabalho com soluções de inteligência artificial e com o desenvolvimento e a manutenção de automações.
 
-### Projetos
-
-- [**Portfolio**](https://github.com/rportocortes/Portfolio): portfólio pessoal em TypeScript.
-- [**gerenciador-de-tarefas**](https://github.com/rportocortes/gerenciador-de-tarefas): aplicação de linha de comando em JavaScript e Node.js.
-
 ---
 
 ### Linguagens e ferramentas
