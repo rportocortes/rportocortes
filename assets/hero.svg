@@ -1,63 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="Rafael Porto Cortes, Backend Developer. GET /rafael retorna 200 OK.">
-  <style>
-    .sans{font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif}
-    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
-    .k{fill:#7ee0c3}.s{fill:#f2c879}.p{fill:#8b98ad}.n{fill:#c4a7ff}
-    .cursor{animation:blink 1.1s steps(1) infinite}
-    @keyframes blink{50%{opacity:0}}
-    
-    @keyframes in{to{opacity:1}}
-    .pulse{animation:pulse 2.4s ease-in-out infinite}
-    @keyframes pulse{50%{opacity:.35}}
-  </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a0f1c"/><stop offset="1" stop-color="#111a2e"/>
-    </linearGradient>
-    <radialGradient id="glow" cx=".18" cy=".3" r=".55">
-      <stop offset="0" stop-color="#2dd4a7" stop-opacity=".18"/><stop offset="1" stop-color="#2dd4a7" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity=".035"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="430" rx="22" fill="url(#bg)"/>
-  <rect width="1200" height="430" rx="22" fill="url(#grid)"/>
-  <rect width="1200" height="430" rx="22" fill="url(#glow)"/>
-
-  <!-- esquerda -->
-  <g class="sans">
-    <circle cx="64" cy="76" r="5" fill="#2dd4a7" class="pulse"/>
-    <text x="78" y="81" class="mono" font-size="14" fill="#7ee0c3" letter-spacing="1.5">ONLINE · BRASIL</text>
-    <text x="60" y="168" font-size="64" font-weight="800" fill="#f3f6fb" letter-spacing="-1.5">Rafael</text>
-    <text x="60" y="236" font-size="64" font-weight="800" fill="#f3f6fb" letter-spacing="-1.5">Porto<tspan fill="#2dd4a7">.</tspan></text>
-    <text x="62" y="284" font-size="21" fill="#a9b6cc">Backend Developer que transforma</text>
-    <text x="62" y="313" font-size="21" fill="#a9b6cc">regra de negócio em <tspan fill="#f3f6fb" font-weight="600">API que funciona.</tspan></text>
-    <g class="mono" font-size="13" fill="#8b98ad">
-      <rect x="60" y="350" width="118" height="30" rx="15" fill="none" stroke="#2a3954"/><text x="119" y="370" text-anchor="middle">TypeScript</text>
-      <rect x="186" y="350" width="96" height="30" rx="15" fill="none" stroke="#2a3954"/><text x="234" y="370" text-anchor="middle">Node.js</text>
-      <rect x="290" y="350" width="88" height="30" rx="15" fill="none" stroke="#2a3954"/><text x="334" y="370" text-anchor="middle">NestJS</text>
-      <rect x="386" y="350" width="74" height="30" rx="15" fill="none" stroke="#2a3954"/><text x="423" y="370" text-anchor="middle">IA</text>
-    </g>
-  </g>
-
-  <!-- direita: terminal -->
-  <g transform="translate(560 48)">
-    <rect width="590" height="334" rx="14" fill="#070b14" stroke="#22304a"/>
-    <path d="M0 14a14 14 0 0 1 14-14h562a14 14 0 0 1 14 14v26H0z" fill="#0f1626"/>
-    <circle cx="22" cy="20" r="6" fill="#ff6b6b"/><circle cx="42" cy="20" r="6" fill="#f2c879"/><circle cx="62" cy="20" r="6" fill="#2dd4a7"/>
-    <text x="295" y="25" text-anchor="middle" class="mono" font-size="12" fill="#5d6b84">rafael@api: ~</text>
-    <g class="mono" font-size="15">
-      <text x="24" y="74"><tspan fill="#2dd4a7">❯</tspan> <tspan fill="#f3f6fb">curl</tspan> <tspan class="p">-s</tspan> <tspan fill="#f3f6fb">/v1/rafael</tspan></text>
-      <text x="24" y="104"><tspan fill="#2dd4a7" font-weight="700">200 OK</tspan><tspan class="p">  · application/json · 12ms</tspan></text>
-      <text x="24" y="136" class="p">{</text>
-      <text x="44" y="162"><tspan class="k">"cargo"</tspan><tspan class="p">: </tspan><tspan class="s">"Desenvolvedor"</tspan><tspan class="p">,</tspan></text>
-      <text x="44" y="188"><tspan class="k">"empresa"</tspan><tspan class="p">: </tspan><tspan class="s">"Engrenagem Digital"</tspan><tspan class="p">,</tspan></text>
-      <text x="44" y="214"><tspan class="k">"estudo"</tspan><tspan class="p">: </tspan><tspan class="s">"ADS · SENAI Fatesg"</tspan><tspan class="p">,</tspan></text>
-      <text x="44" y="240"><tspan class="k">"foco"</tspan><tspan class="p">: [</tspan><tspan class="s">"APIs"</tspan><tspan class="p">, </tspan><tspan class="s">"integrações"</tspan><tspan class="p">, </tspan><tspan class="s">"LLMs"</tspan><tspan class="p">],</tspan></text>
-      <text x="44" y="266"><tspan class="k">"startup_weekend"</tspan><tspan class="p">: </tspan><tspan class="n">1</tspan><tspan class="p">,</tspan><tspan fill="#5d6b84">  // 1º lugar 🏆</tspan></text>
-      <text x="44" y="292"><tspan class="k">"aberto_a_conversa"</tspan><tspan class="p">: </tspan><tspan class="n">true</tspan></text>
-      <text x="24" y="318" class="p">}<tspan fill="#2dd4a7" class="cursor"> ▋</tspan></text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Rafael Porto Cortes, Backend Developer. TypeScript, Node.js, APIs, integrações e IA aplicada.">
+  <style>.s{font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif}</style>
+  <rect x=".5" y=".5" width="1199" height="319" rx="16" fill="#0d1117" stroke="#30363d"/>
+  <g class="s">
+    <text x="64" y="84" font-size="14" font-weight="600" fill="#8b949e" letter-spacing="3">BACKEND DEVELOPER</text>
+    <text x="60" y="164" font-size="72" font-weight="700" fill="#f0f6fc" letter-spacing="-2">Rafael Porto Cortes</text>
+    <text x="64" y="210" font-size="21" fill="#8b949e">APIs, integrações e IA aplicada com TypeScript e Node.js.</text>
+    <line x1="64" y1="248" x2="1136" y2="248" stroke="#30363d"/>
+    <text x="64" y="282" font-size="15" fill="#8b949e">Desenvolvedor na <tspan fill="#f0f6fc" font-weight="600">Engrenagem Digital</tspan></text>
+    <text x="470" y="282" font-size="15" fill="#8b949e">ADS no <tspan fill="#f0f6fc" font-weight="600">SENAI Fatesg</tspan></text>
+    <text x="1136" y="282" text-anchor="end" font-size="15" fill="#8b949e">Brasil</text>
   </g>
 </svg>
