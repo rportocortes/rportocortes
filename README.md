@@ -21,12 +21,8 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 
 ### Destaque
 
-<img src="./assets/autocare.svg" width="100%" alt="1º lugar no Startup Weekend Anápolis com a AutoCare: 72 horas de imersão e mais de 30 entrevistas." />
-
-- **Startup Weekend Anápolis:** 1º lugar com o time da AutoCare, uma solução de manutenção preventiva de veículos. Contribuí com a validação da ideia, o desenvolvimento do MVP e a apresentação do projeto em 72 horas de imersão.
+- **Startup Weekend Anápolis:** 1º lugar com o time da AutoCare, uma solução de manutenção preventiva de veículos. Contribuí com a validação da ideia, o desenvolvimento do MVP e a apresentação do projeto em 72 horas de imersão ([ver post no LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7457610548852035584/)).
 - **Desenvolvimento com IA:** na Engrenagem Digital, trabalho com soluções de inteligência artificial e com o desenvolvimento e a manutenção de automações.
-- **Qualidade de software:** identificação e correção de bugs, testes e melhorias em sistemas e processos digitais.
-- **Certificação:** Getting Started with Generative AI.
 
 ### Projetos
 
@@ -35,6 +31,15 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 
 ### Stack
 
-<img src="https://skillicons.dev/icons?i=ts,nodejs,nestjs,python,flask,postgres,mysql,sqlite,docker,git,github,cloudflare&theme=dark" alt="TypeScript, Node.js, NestJS, Python, Flask, PostgreSQL, MySQL, SQLite, Docker, Git, GitHub e Cloudflare" />
+<img src="https://skillicons.dev/icons?i=ts,nodejs,python,postgres,mysql,sqlite,docker,git,github&theme=dark" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git e GitHub" />
+<br/>
+<img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code" />
+<img src="https://img.shields.io/badge/MCP-1f1f1f?style=for-the-badge&logo=modelcontextprotocol&logoColor=white" alt="MCP" />
+<img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n" />
+<img src="https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white" alt="Jira" />
 
-Também: Railway, n8n, Make, Jira, OpenAI API, Claude Code e MCP. Práticas: SOLID, Scrum, Kanban e Spec-Driven Development.
+- **Back-end:** TypeScript, Node.js, Python, REST APIs
+- **Bancos de dados:** SQL, PostgreSQL, MySQL, SQLite
+- **Ferramentas:** Docker, Git, GitHub, n8n, Jira
+- **IA:** LLMs, Arquitetura de Agentes de IA, Agent Harness, Spec-Driven Development, Claude Code, MCP
+- **Práticas:** SOLID, Scrum, Kanban
