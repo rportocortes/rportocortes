@@ -29,9 +29,17 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 - [**Portfolio**](https://github.com/rportocortes/Portfolio): portfólio pessoal em TypeScript.
 - [**gerenciador-de-tarefas**](https://github.com/rportocortes/gerenciador-de-tarefas): aplicação de linha de comando em JavaScript e Node.js.
 
-### Stack
+---
 
-<img src="https://skillicons.dev/icons?i=ts,nodejs,python,postgres,mysql,sqlite,docker,git,github&theme=dark" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git e GitHub" /> <img src="./assets/n8n.svg" width="48" alt="n8n" /> <img src="./assets/claude.svg" width="48" alt="Claude Code" /> <img src="./assets/modelcontextprotocol.svg" width="48" alt="MCP" /> <img src="./assets/jira.svg" width="48" alt="Jira" />
+### Linguagens e ferramentas
+
+<img src="https://skillicons.dev/icons?i=ts,nodejs,python,postgres,mysql,sqlite,docker,git,github&theme=dark" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git e GitHub" />
+<br/>
+<img src="./assets/n8n.svg" width="48" alt="n8n" /> <img src="./assets/claude.svg" width="48" alt="Claude Code" /> <img src="./assets/modelcontextprotocol.svg" width="48" alt="MCP" /> <img src="./assets/jira.svg" width="48" alt="Jira" />
+
+---
+
+### Com o que trabalho
 
 - **Back-end:** TypeScript, Node.js, Python, REST APIs
 - **Bancos de dados:** SQL, PostgreSQL, MySQL, SQLite
