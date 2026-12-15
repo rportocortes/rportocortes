@@ -23,7 +23,10 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 
 <img src="./assets/autocare.svg" width="100%" alt="1º lugar no Startup Weekend Anápolis com a AutoCare: 72 horas de imersão e mais de 30 entrevistas." />
 
-Participei da validação da AutoCare e apoiei a construção do MVP durante a imersão.
+- **Startup Weekend Anápolis:** 1º lugar com o time da AutoCare, uma solução de manutenção preventiva de veículos. Contribuí com a validação da ideia, o desenvolvimento do MVP e a apresentação do projeto em 72 horas de imersão.
+- **Desenvolvimento com IA:** na Engrenagem Digital, trabalho com soluções de inteligência artificial e com o desenvolvimento e a manutenção de automações.
+- **Qualidade de software:** identificação e correção de bugs, testes e melhorias em sistemas e processos digitais.
+- **Certificação:** Getting Started with Generative AI.
 
 ### Projetos
 
@@ -32,6 +35,6 @@ Participei da validação da AutoCare e apoiei a construção do MVP durante a i
 
 ### Stack
 
-<img src="https://skillicons.dev/icons?i=ts,nodejs,nestjs,python,flask,postgres,mysql,git,cloudflare&theme=dark" alt="TypeScript, Node.js, NestJS, Python, Flask, PostgreSQL, MySQL, Git e Cloudflare" />
+<img src="https://skillicons.dev/icons?i=ts,nodejs,nestjs,python,flask,postgres,mysql,sqlite,docker,git,github,cloudflare&theme=dark" alt="TypeScript, Node.js, NestJS, Python, Flask, PostgreSQL, MySQL, SQLite, Docker, Git, GitHub e Cloudflare" />
 
-Também: Railway, n8n, Make, OpenAI API, Claude Code e MCP.
+Também: Railway, n8n, Make, Jira, OpenAI API, Claude Code e MCP. Práticas: SOLID, Scrum, Kanban e Spec-Driven Development.
