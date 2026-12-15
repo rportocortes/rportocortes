@@ -13,12 +13,6 @@ Desenvolvedor na **Engrenagem Digital**, onde trabalho com aplicações SaaS, in
 
 Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de software e ao uso de IA em produtos reais.
 
-### Atuação
-
-- **Backend:** APIs REST, regras de negócio e persistência de dados.
-- **Integrações:** webhooks, serviços externos, CRM e automação de processos.
-- **IA aplicada:** integração de LLMs e agentes a aplicações e fluxos de desenvolvimento.
-
 ### Destaque
 
 - **Startup Weekend Anápolis:** 1º lugar com o time da AutoCare, uma solução de manutenção preventiva de veículos. Contribuí com a validação da ideia, o desenvolvimento do MVP e a apresentação do projeto em 72 horas de imersão ([ver post no LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7457610548852035584/)).
