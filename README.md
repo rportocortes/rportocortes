@@ -31,11 +31,7 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 
 ### Stack
 
-<img src="https://skillicons.dev/icons?i=ts,nodejs,python,postgres,mysql,sqlite,docker,git,github&theme=dark" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git e GitHub" /> <img src="./assets/n8n.svg" width="48" alt="n8n" />
-<br/>
-<img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code" />
-<img src="https://img.shields.io/badge/MCP-1f1f1f?style=for-the-badge&logo=modelcontextprotocol&logoColor=white" alt="MCP" />
-<img src="https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white" alt="Jira" />
+<img src="https://skillicons.dev/icons?i=ts,nodejs,python,postgres,mysql,sqlite,docker,git,github&theme=dark" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git e GitHub" /> <img src="./assets/n8n.svg" width="48" alt="n8n" /> <img src="./assets/claude.svg" width="48" alt="Claude Code" /> <img src="./assets/modelcontextprotocol.svg" width="48" alt="MCP" /> <img src="./assets/jira.svg" width="48" alt="Jira" />
 
 - **Back-end:** TypeScript, Node.js, Python, REST APIs
 - **Bancos de dados:** SQL, PostgreSQL, MySQL, SQLite
