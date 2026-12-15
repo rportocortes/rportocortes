@@ -1,10 +1,8 @@
 ## Rafael Porto Cortes
 
-Backend Developer · TypeScript · Node.js · Python · APIs e Integrações · Desenvolvimento Assistido por IA
-
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rafael-porto-543bba397)
-[![Portfólio](https://img.shields.io/badge/Portfólio-121318?style=for-the-badge&logo=vercel&logoColor=white)](https://rafael-porto-dev.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-121318?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rportocortes)
+[![Portfólio](https://img.shields.io/badge/Portfólio-121318?style=for-the-badge&logo=vercel&logoColor=white)](https://rafael-porto-dev.vercel.app/)
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
