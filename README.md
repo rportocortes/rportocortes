@@ -46,3 +46,11 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 - **Ferramentas:** Docker, Git, GitHub, n8n, Jira
 - **IA:** LLMs, Arquitetura de Agentes de IA, Agent Harness, Spec-Driven Development, Claude Code, MCP
 - **Práticas:** SOLID, Scrum, Kanban
+
+---
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/snake/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/snake/github-snake.svg">
+  <img alt="Cobrinha comendo o gráfico de contribuições" src="https://raw.githubusercontent.com/rportocortes/rportocortes/snake/github-snake.svg">
+</picture>
