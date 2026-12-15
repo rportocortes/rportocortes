@@ -1,64 +1,44 @@
-# <img src="https://raw.githubusercontent.com/ABSphreak/ABSphreak/master/gifs/Hi.gif" width="35"> Olá, sou Rafael
+<div align="center">
+  <img src="./assets/hero.svg" width="100%" alt="Rafael Porto Cortes — Backend Developer. APIs, integrações e engenharia com IA." />
+  <br />
+  <a href="https://www.linkedin.com/in/rafael-porto-543bba397"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
+  <a href="https://rafael-porto-dev.vercel.app/"><strong>Portfólio</strong></a>
+</div>
 
-### 🧠 Sobre mim
+### Sobre
 
-Sou estudante de Análise e Desenvolvimento de Sistemas, com foco em Desenvolvimento Back-End e organização de dados.
+Desenvolvedor na **Engrenagem Digital** e estudante de Análise e Desenvolvimento de Sistemas no **SENAI Fatesg**. Trabalho com aplicações SaaS, desenvolvimento de funcionalidades, integrações entre sistemas e automação de processos.
 
-Atualmente, estou construindo minha base técnica em JavaScript, Node.js, Python e PostgreSQL, buscando desenvolver soluções organizadas, consistentes e seguindo boas práticas de programação.
+Meu foco é o desenvolvimento backend com TypeScript e Node.js, aliado à arquitetura de software e à inteligência artificial aplicada a produtos digitais.
 
-📊 **Explorando atualmente:** 🌐 JavaScript · 🟢 Node.js · 🐍 Python · 🗄️ PostgreSQL
+### Áreas de atuação
 
-💡 **Objetivo:** Atuar no Back-End, criando aplicações consistentes e bem estruturadas para resolver problemas reais de forma eficiente.
+- **Backend:** APIs REST, regras de negócio, persistência de dados e manutenção de aplicações SaaS.
+- **Integrações:** webhooks, serviços externos, CRM e automações de processos.
+- **Engenharia com IA:** integração de LLMs e agentes de IA a aplicações e fluxos de desenvolvimento.
 
-<p align="left">
-  <a href="https://www.linkedin.com/in/rafael-porto-543bba397" target="_blank">
-    <img
-      src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"
-      alt="LinkedIn"
-      title="Vamos nos conectar!"
-    />
-  </a>
-</p>
+### Destaque
 
----
+<img src="./assets/autocare.svg" width="100%" alt="AutoCare — primeiro lugar no Startup Weekend Anápolis; 72 horas de imersão e mais de 30 entrevistas realizadas pela equipe." />
 
-### 🤖 Tech Stack
+Participei da validação da AutoCare, uma solução de manutenção preventiva de veículos, e apoiei a construção do MVP durante a imersão.
 
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="45" alt="JavaScript" title="JavaScript" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" width="45" alt="Node.js" title="Node.js" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="45" alt="Python" title="Python" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original-wordmark.svg" width="45" alt="PostgreSQL" title="PostgreSQL" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" width="45" alt="Git" title="Git" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" width="45" alt="GitHub" title="GitHub" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" width="45" alt="Figma" title="Figma" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original-wordmark.svg" width="45" alt="Visual Studio Code" title="Visual Studio Code" />
-</p>
+### Tecnologias & ferramentas
+
+<img src="./assets/stack.svg" width="100%" alt="TypeScript, Node.js, NestJS, Python, PostgreSQL e Git" />
+
+| Área | Stack |
+| :--- | :--- |
+| Linguagens & backend | TypeScript, Python, Node.js, NestJS, Flask, REST APIs |
+| Dados | SQL, PostgreSQL, MySQL, SQLite |
+| Desenvolvimento & deploy | Git, GitHub, Railway, Cloudflare |
+| Integrações & automação | n8n, Make, Webhooks |
+| IA aplicada | OpenAI API, LLMs, AI Agents, Claude Code, MCP |
+
+### Engenharia de software
+
+Interesses e práticas: SOLID, design patterns, arquitetura de APIs, modelagem de dados, arquitetura de agentes, Agent Harness Engineering e Spec-Driven Development.
 
 ---
 
-### 📊 Contribuições
-
-<p align="center">
-  <picture>
-    <source
-      media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph-dark.svg"
-    >
-    <source
-      media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph.svg"
-    >
-    <img
-      alt="Gráfico de contribuições do GitHub"
-      src="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph.svg"
-    >
-  </picture>
-</p>
+<sub>Brasil &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/rafael-porto-543bba397">Vamos conversar.</a></sub>
