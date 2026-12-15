@@ -43,7 +43,7 @@ Meu foco é backend com TypeScript e Node.js, com atenção a arquitetura de sof
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/snake/github-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/snake/github-snake.svg">
-  <img alt="Cobrinha comendo o gráfico de contribuições" src="https://raw.githubusercontent.com/rportocortes/rportocortes/snake/github-snake.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph.svg">
+  <img alt="Gráfico de contribuições do GitHub" src="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph.svg">
 </picture>
