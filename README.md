@@ -9,7 +9,7 @@ Backend Developer · TypeScript e Node.js
 
 ### Sobre
 
-Estudante de Análise e Desenvolvimento de Sistemas no **SENAI Fatesg**, com foco em desenvolvimento backend com **Node.js**, **TypeScript** e **Python**. Atuo como Assistente de Desenvolvimento de Software na **Engrenagem Digital** desde março de 2026, trabalhando com soluções de inteligência artificial: desenvolvo e mantenho automações, identifico e corrijo bugs, realizo testes e aplico melhorias em sistemas e processos digitais. Uso LLMs e agentes de IA no dia a dia para otimizar análises e o próprio desenvolvimento de software.
+Estudante de Análise e Desenvolvimento de Sistemas no SENAI Fatesg, com foco em desenvolvimento backend com **Node.js** e **TypeScript**. Atuo como Assistente de Desenvolvimento de Software na Engrenagem Digital desde março de 2026, com automações e soluções de IA: desenvolvo e mantenho automações, corrijo bugs, faço testes e melhorias nos sistemas. Uso LLMs e agentes de IA no dia a dia para otimizar análises e o próprio desenvolvimento de software.
 
 ### Destaque
 
