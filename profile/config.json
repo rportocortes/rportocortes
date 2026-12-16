@@ -108,5 +108,25 @@
       "with Node.js",
       "with AI"
     ]
+  },
+  "contact": {
+    "word": "CONTATO",
+    "badge": "Vamos conversar",
+    "line1": "Aberto a oportunidades ·",
+    "line1Accent": "Backend & Integrações",
+    "line2": "Anápolis, Goiás · Brasil",
+    "typingLead": "Fale comigo ",
+    "phrases": [
+      "no LinkedIn",
+      "pelo Portfólio",
+      "sobre backend"
+    ],
+    "tags": [
+      "LinkedIn",
+      "Portfólio",
+      "Node.js",
+      "TypeScript"
+    ],
+    "accentTags": 2
   }
 }
