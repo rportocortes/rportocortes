@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="72" viewBox="0 0 300 72" role="img">
+<style>
+.a{animation:pop 12s infinite both;transform-box:fill-box;transform-origin:center}
+.f{animation:fade 12s infinite both}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}2.92%{opacity:1;transform:scale(1)}88.33%{opacity:1;transform:scale(1)}93.33%,100%{opacity:0;transform:scale(.2)}}
+@keyframes fade{0%{opacity:0}3.33%{opacity:1}88.33%{opacity:1}93.33%,100%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){.a,.f,.fl,.dr,.hl,.ln{animation:none!important;opacity:1!important}.ln{stroke-dashoffset:0!important}.sw{display:none}}
+</style>
+<rect x=".5" y=".5" width="299" height="71" rx="18" fill="#0B1220" stroke="#1C2A47"/>
+<path transform="translate(26 24) scale(1)" fill="#EEF3FF" d="M24 22.525H0l12-21.05 12 21.05z"/>
+<text x="62" y="42" font-family="ui-monospace,'JetBrains Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#EEF3FF">Portfólio</text>
+<text x="274" y="42" text-anchor="end" font-family="ui-monospace,'JetBrains Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="18" fill="#3E7BEA">→</text>
+
+</svg>
