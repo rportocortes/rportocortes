@@ -96,13 +96,17 @@
     "line1Accent": "TypeScript & Node.js",
     "line2": "AI-Assisted Development · APIs & Integrations",
     "typingLead": "Building ",
-    "typing": "Building with AI",
     "tags": [
       "TypeScript",
       "Node.js",
       "APIs & Integrations",
       "AI-Assisted Dev"
     ],
-    "accentTags": 2
+    "accentTags": 2,
+    "phrases": [
+      "APIs & integrations",
+      "with Node.js",
+      "with AI"
+    ]
   }
 }

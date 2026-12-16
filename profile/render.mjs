@@ -27,6 +27,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const r2 = (n) => Math.round(n * 100) / 100;
 
 // Every animated element uses the same loop: hidden until its delay, built, held, cleared.
+let REDUCED_EXTRA = '';
 function baseCss(extra = '') {
   const pct = (s) => r2((s / LOOP) * 100) + '%';
   return `<style>
@@ -35,7 +36,7 @@ function baseCss(extra = '') {
 @keyframes pop{0%{opacity:0;transform:scale(.2)}${pct(0.35)}{opacity:1;transform:scale(1)}${pct(10.6)}{opacity:1;transform:scale(1)}${pct(11.2)},100%{opacity:0;transform:scale(.2)}}
 @keyframes fade{0%{opacity:0}${pct(0.4)}{opacity:1}${pct(10.6)}{opacity:1}${pct(11.2)},100%{opacity:0}}
 ${extra}
-@media (prefers-reduced-motion:reduce){.a,.f,.fl,.dr,.hl,.ln{animation:none!important;opacity:1!important}.ln{stroke-dashoffset:0!important}.sw{display:none}.ty{animation:none!important}.cur{animation:none!important}.tw{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.a,.f,.fl,.dr,.hl,.ln{animation:none!important;opacity:1!important}.ln{stroke-dashoffset:0!important}.sw{display:none}.ty{animation:none!important}[class^=ph]{animation:none!important}[class^=pk]{animation:none!important}${REDUCED_EXTRA}.cur{animation:none!important}.tw{animation:none!important}}
 </style>`;
 }
 const d = (s) => ` style="animation-delay:${r2(s)}s"`;
@@ -146,8 +147,23 @@ function header() {
     return `<g class="f"${d(2.2 + i * 0.12)}><rect x="${x}" y="468" width="${w}" height="40" rx="8" fill="${acc ? '#FFFFFF' : '#FFFFFF'}" fill-opacity="${acc ? 1 : 0.14}" stroke="#FFFFFF" stroke-opacity="${acc ? 1 : 0.35}"/>
 <text x="${r2(x + w / 2)}" y="494" text-anchor="middle" font-family="${MONO}" font-size="14" font-weight="700" letter-spacing="1.5" fill="${acc ? '#1D4FC2' : '#FFFFFF'}">${esc(tg.toUpperCase())}</text></g>`;
   }).join('');
-  const typeW = h.typing.length * 13.6;
-  const ex = `.ty{animation:ty ${LOOP}s steps(${h.typing.length}) infinite}@keyframes ty{0%,14%{width:0}34%,88%{width:${typeW}px}96%,100%{width:0}}
+  const leadW = h.typingLead.length * 13.6, tx0 = 60 + leadW;
+  const per = LOOP / h.phrases.length;
+  const phrases = h.phrases.map((ph, i) => {
+    const w = r2(ph.length * 13.6);
+    return `<clipPath id="pc${i}"><rect class="ph${i}" x="${r2(tx0)}" y="394" width="0" height="40"/></clipPath>
+<g clip-path="url(#pc${i})"><text x="${r2(tx0)}" y="428" font-family="${MONO}" font-size="24" font-weight="700" fill="#0B1B3F">${esc(ph)}</text></g>
+<rect class="pk${i}" x="${r2(tx0 + 4)}" y="406" width="12" height="26" fill="#FFFFFF" opacity="0"/>`;
+  }).join('');
+  const phCss = h.phrases.map((ph, i) => {
+    const w = r2(ph.length * 13.6), a = r2((i * per / LOOP) * 100), b = r2(((i + 1) * per / LOOP) * 100);
+    const k = (f) => r2(a + (b - a) * f);
+    return `.ph${i}{animation:ph${i} ${LOOP}s steps(40) infinite}@keyframes ph${i}{0%,${a}%{width:0}${k(.35)}%,${k(.78)}%{width:${w}px}${k(.95)}%,100%{width:0}}
+.pk${i}{animation:pk${i} ${LOOP}s steps(40) infinite}@keyframes pk${i}{0%,${a}%{opacity:0;transform:translateX(0)}${r2(a + 0.01)}%{opacity:1;transform:translateX(0)}${k(.35)}%,${k(.78)}%{opacity:1;transform:translateX(${w}px)}${k(.95)}%{opacity:1;transform:translateX(0)}${r2(b - 0.01)}%{opacity:1;transform:translateX(0)}${b}%,100%{opacity:0;transform:translateX(0)}}`;
+  }).join('\n');
+  const lastI = h.phrases.length - 1;
+  REDUCED_EXTRA = `.ph${lastI}{width:${r2(h.phrases[lastI].length * 13.6)}px}`;
+  const ex = `${phCss}
 .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .dot{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
 .tw{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
@@ -156,7 +172,7 @@ function header() {
 <linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="c"><rect width="${W}" height="${H}" rx="18"/></clipPath>
 <clipPath id="gc"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}"/></clipPath>
-<clipPath id="tc"><rect class="ty" x="60" y="394" width="${typeW}" height="40"/></clipPath></defs>
+</defs>
 <g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#bg)"/>${dither}${field}</g>
 <g class="f"${d(0.1)}><rect x="60" y="40" width="${pillW}" height="40" rx="8" fill="#FFFFFF" fill-opacity=".14" stroke="#FFFFFF" stroke-opacity=".35"/>
 <rect class="dot" x="78" y="54" width="12" height="12" rx="2" fill="#FFFFFF"/>
@@ -165,8 +181,9 @@ ${grid}
 <g clip-path="url(#gc)"><rect class="sw" x="${gx - 120}" y="${gy}" width="120" height="${gh}" fill="url(#sweep)"/></g>
 <text class="f"${d(1.6)} x="60" y="342" font-family="${SANS}" font-size="30" font-weight="700" fill="#FFFFFF">${esc(h.line1)} <tspan fill="#0B1B3F">${esc(h.line1Accent)}</tspan></text>
 <text class="f"${d(1.8)} x="60" y="378" font-family="${SANS}" font-size="22" fill="#E3ECFF">${esc(h.line2)}</text>
-<g clip-path="url(#tc)"><text x="60" y="428" font-family="${MONO}" font-size="24" font-weight="700" fill="#FFFFFF">${esc(h.typingLead)}<tspan fill="#0B1B3F">${esc(h.typing.slice(h.typingLead.length))}</tspan></text></g>
-<rect class="cur" x="${60 + typeW + 6}" y="406" width="12" height="26" fill="#FFFFFF"/>
+<text x="60" y="428" font-family="${MONO}" font-size="24" font-weight="700" fill="#FFFFFF">${esc(h.typingLead)}</text>
+<defs>${phrases.replace(/<g[\s\S]*?<\/g>|<rect class="pk[\s\S]*?\/>/g, '')}</defs>
+${phrases.replace(/<clipPath[\s\S]*?<\/clipPath>/g, '')}
 ${tags}`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${baseCss(ex)}${body}</svg>`;
   return { light: svg, dark: svg };
@@ -218,22 +235,22 @@ function stack(t) {
 
 // ---------- 4. stats (half) ----------
 function statsCard(t) {
-  const W = 1280, H = 410, base = 350, bs = 18, bg = 4;
-  let b = title(t, 32, 50, 'stats');
-  const maxLog = Math.log10(Math.max(...stats.map((s) => s[1])) + 1);
-  stats.forEach(([label, v], i) => {
-    const cx = 160 + i * 240;
-    const n = Math.max(1, Math.round((Math.log10(v + 1) / maxLog) * 10));
-    for (let k = 0; k < n; k++) {
-      for (let c = 0; c < 3; c++) {
-        b += `<rect class="dr"${d(0.2 + i * 0.25 + k * 0.08)} x="${cx - 33 + c * (bs + bg)}" y="${base - (k + 1) * (bs + bg)}" width="${bs}" height="${bs}" rx="3" fill="${t.sq[Math.min(4, 1 + Math.floor(k / 3))]}"/>`;
-      }
+  // slim activity strip that sits right above the Pac-Man graph
+  const shown = stats.filter(([, v]) => v > 0);
+  const W = 1280, H = 132, colW = (W - 80) / shown.length;
+  let b = title(t, 40, 40, 'atividade no GitHub');
+  const maxLog = Math.log10(Math.max(...shown.map((s) => s[1])) + 1);
+  shown.forEach(([label, v], i) => {
+    const x = 40 + i * colW;
+    b += `<text class="f"${d(0.2 + i * 0.2)} x="${r2(x)}" y="92" font-family="${MONO}" font-size="34" font-weight="700" fill="${t.text}">${v}</text>
+<text class="f"${d(0.3 + i * 0.2)} x="${r2(x + String(v).length * 21 + 14)}" y="92" font-family="${MONO}" font-size="15" fill="${t.sub}">${label}</text>`;
+    const n = Math.max(1, Math.round((Math.log10(v + 1) / maxLog) * 14));
+    for (let k = 0; k < 14; k++) {
+      b += `<rect x="${r2(x + k * 15)}" y="106" width="12" height="12" rx="2.5" fill="${t.sq[0]}"/>`;
+      if (k < n) b += `<rect class="a"${d(0.4 + i * 0.2 + k * 0.05)} x="${r2(x + k * 15)}" y="106" width="12" height="12" rx="2.5" fill="${t.sq[Math.min(4, 1 + Math.floor(k / 4))]}"/>`;
     }
-    b += `<text class="f"${d(0.6 + i * 0.25 + n * 0.08)} x="${cx}" y="${base - n * (bs + bg) - 12}" text-anchor="middle" font-family="${MONO}" font-size="22" font-weight="700" fill="${t.text}">${v}</text>
-<text x="${cx}" y="${base + 28}" text-anchor="middle" font-family="${MONO}" font-size="14" fill="${t.sub}">${label}</text>`;
   });
-  const ex = `.dr{animation:dr ${LOOP}s infinite both}@keyframes dr{0%{opacity:0;transform:translateY(-40px)}3%{opacity:1;transform:translateY(0)}88%{opacity:1;transform:translateY(0)}93%,100%{opacity:0;transform:translateY(0)}}`;
-  return frame(W, H, t, b, ex, !real);
+  return frame(W, H, t, b, '', !real);
 }
 
 // ---------- 5. languages (half) ----------
@@ -339,7 +356,7 @@ ${sections}
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
-${pic('stats', 'Estatísticas: ' + stats.map(([l, v]) => `${v} ${l}`).join(', '), '100%')}
+${pic('stats', 'Atividade no GitHub: ' + stats.filter(([, v]) => v > 0).map(([l, v]) => `${v} ${l}`).join(', '), '100%')}
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/pacman-contribution-graph-dark.svg">

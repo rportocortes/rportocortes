@@ -20,7 +20,7 @@ Estudante de Análise e Desenvolvimento de Sistemas no SENAI Fatesg, com foco em
 
 ### Linguagens e ferramentas
 
-<img src="https://skillicons.dev/icons?i=ts,nodejs,python,postgres,mysql,sqlite,docker,git,github&theme=dark" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git e GitHub" /><br/><img src="./assets/stack-extra.svg" height="48" alt="n8n, Claude Code, MCP e Jira" />
+<img src="./assets/stack.svg" height="104" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git, GitHub, n8n, Claude Code, MCP e Jira" />
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
@@ -34,7 +34,7 @@ Estudante de Análise e Desenvolvimento de Sistemas no SENAI Fatesg, com foco em
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="Estatísticas: 166 commits, 8 PRs, 0 issues, 0 stars, 3 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="Atividade no GitHub: 163 commits, 200 PRs, 3 repos"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph-dark.svg">
