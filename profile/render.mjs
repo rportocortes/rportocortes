@@ -337,8 +337,7 @@ function footer(t) {
 // ---------- write ----------
 const out = {};
 out.header = header();
-out.contact = header(cfg.contact, cfg.contact.word);
-for (const [k, fn] of Object.entries({ stats: statsCard })) {
+for (const [k, fn] of Object.entries({})) {
   out[k] = { light: fn(T.light), dark: fn(T.dark) };
 }
 for (const [k, v] of Object.entries(out)) {
@@ -356,8 +355,6 @@ ${sections}
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
-${pic('stats', 'Atividade no GitHub: ' + stats.filter(([, v]) => v > 0).map(([l, v]) => `${v} ${l}`).join(', '), '100%')}
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/pacman-contribution-graph-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/pacman-contribution-graph.svg">
@@ -370,7 +367,6 @@ ${pic('stats', 'Atividade no GitHub: ' + stats.filter(([, v]) => v > 0).map(([l,
 
 ${cfg.links.map((l) => `[![${l.label}](https://img.shields.io/badge/${encodeURIComponent(l.label)}-${l.badge}?style=for-the-badge&logo=${l.logo}&logoColor=white)](${l.url})`).join('\n')}
 
-<a href="${cfg.links[0].url}">${pic('contact', 'Contato: aberto a oportunidades em Backend e Integrações. Fale comigo no LinkedIn ou pelo Portfólio', '100%')}</a>
 `;
 fs.writeFileSync(P('README.md'), readme);
 
