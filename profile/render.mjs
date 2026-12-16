@@ -335,14 +335,15 @@ function footer(t) {
 }
 
 // ---------- contact: one-line API request ----------
-function request(t) {
+function request() {
+  const t = { text: '#FFFFFF', sub: '#E3ECFF', sq: ['#FFFFFF33', '', '', '#FFFFFF', ''] };
   const W = 1280, H = 150, y1 = 62, y2 = 112;
   const path = `/${cfg.shortName.toLowerCase()}/contato`;
   const resp = '"Bora conversar!"';
   const respX = 268, respW = r2(resp.length * 11.4);
   let bar = '';
   for (let i = 0; i < 12; i++) {
-    bar += `<rect x="${r2(760 + i * 15)}" y="${y1 - 11}" width="11" height="11" rx="2" fill="${t.sq[0]}"/><rect class="ld" style="animation-delay:${r2(i * 0.12)}s" x="${r2(760 + i * 15)}" y="${y1 - 11}" width="11" height="11" rx="2" fill="${t.sq[3]}"/>`;
+    bar += `<rect x="${r2(760 + i * 15)}" y="${y1 - 11}" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".18"/><rect class="ld" style="animation-delay:${r2(i * 0.12)}s" x="${r2(760 + i * 15)}" y="${y1 - 11}" width="11" height="11" rx="2" fill="${t.sq[3]}"/>`;
   }
   const ex = `.rq{animation:rq ${LOOP}s infinite both}@keyframes rq{0%{opacity:0}2%,90%{opacity:1}95%,100%{opacity:0}}
 .ld{opacity:0;animation:ld ${LOOP}s steps(1) infinite}@keyframes ld{0%,6%{opacity:0}${r2(6 + 1)}%,90%{opacity:1}91%,100%{opacity:0}}
@@ -352,24 +353,32 @@ function request(t) {
 @media (prefers-reduced-motion:reduce){.rq,.ld,.ok,.ty2,.cu{animation:none!important;opacity:1!important}.ty2{width:${respW}px}}`;
   const b = `<defs><clipPath id="rc"><rect class="ty2" x="${respX}" y="${y2 - 22}" width="0" height="30"/></clipPath></defs>
 <g class="rq" font-family="${MONO}" font-size="18">
-<rect x="40" y="${y1 - 22}" width="70" height="30" rx="6" fill="${t.sq[3]}"/>
-<text x="75" y="${y1 - 1}" text-anchor="middle" font-weight="700" fill="#FFFFFF" font-size="15" letter-spacing="1">POST</text>
+<rect x="40" y="${y1 - 22}" width="70" height="30" rx="6" fill="#FFFFFF"/>
+<text x="75" y="${y1 - 1}" text-anchor="middle" font-weight="700" fill="#1D4FC2" font-size="15" letter-spacing="1">POST</text>
 <text x="126" y="${y1}" fill="${t.text}">${esc(path)}</text>
 <text x="${r2(126 + path.length * 11 + 16)}" y="${y1}" fill="${t.sub}" font-size="15">{ "assunto": "oportunidade" }</text></g>
 ${bar}
 <g class="ok" font-family="${MONO}" font-size="18">
 <text x="40" y="${y2}" fill="${t.sub}">←</text>
-<rect x="70" y="${y2 - 22}" width="150" height="30" rx="6" fill="none" stroke="${t.sq[3]}"/>
-<text x="145" y="${y2 - 1}" text-anchor="middle" font-weight="700" fill="${t.sq[3]}" font-size="15" letter-spacing="1">201 CREATED</text></g>
-<g clip-path="url(#rc)"><text x="${respX}" y="${y2}" font-family="${MONO}" font-size="19" font-weight="700" fill="${t.text}">${esc(resp)}</text></g>
-<rect class="cu" x="${r2(respX + respW + 6)}" y="${y2 - 18}" width="10" height="22" fill="${t.sq[3]}"/>`;
-  return frame(W, H, t, b, ex);
+<rect x="70" y="${y2 - 22}" width="150" height="30" rx="6" fill="#FFFFFF" fill-opacity=".14" stroke="#FFFFFF" stroke-opacity=".5"/>
+<text x="145" y="${y2 - 1}" text-anchor="middle" font-weight="700" fill="#FFFFFF" font-size="15" letter-spacing="1">201 CREATED</text></g>
+<g clip-path="url(#rc)"><text x="${respX}" y="${y2}" font-family="${MONO}" font-size="19" font-weight="700" fill="#0B1B3F">${esc(resp)}</text></g>
+<rect class="cu" x="${r2(respX + respW + 6)}" y="${y2 - 18}" width="10" height="22" fill="#FFFFFF"/>`;
+  let dither = '';
+  for (let i = 0; i < 200; i++) {
+    const x = (i * 97) % W, y = (i * 61 + Math.floor(i / 13) * 17) % H;
+    dither += `<rect x="${x}" y="${y}" width="3" height="3" fill="#FFFFFF" fill-opacity="${(i % 3) * 0.03 + 0.03}"/>`;
+  }
+  const bg = `<defs><linearGradient id="rbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6CE5"/><stop offset="1" stop-color="#5E98F2"/></linearGradient><clipPath id="rcl"><rect width="${W}" height="${H}" rx="18"/></clipPath></defs><g clip-path="url(#rcl)"><rect width="${W}" height="${H}" fill="url(#rbg)"/>${dither}</g>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${baseCss(ex)}${bg}${b}</svg>`;
+  return { light: svg, dark: svg };
 }
 
 // ---------- write ----------
 const out = {};
 out.header = header();
-for (const [k, fn] of Object.entries({ request })) {
+out.request = request();
+for (const [k, fn] of Object.entries({})) {
   out[k] = { light: fn(T.light), dark: fn(T.dark) };
 }
 for (const [k, v] of Object.entries(out)) {
@@ -387,17 +396,9 @@ ${sections}
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/pacman-contribution-graph.svg">
-  <img alt="Gráfico de contribuições do GitHub com o Pac-Man" src="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/pacman-contribution-graph.svg">
-</picture>
-
-<img src="./assets/divider.svg" width="100%" alt=""/>
-
 ### Vamos conversar
 
-${pic('request', 'POST /rafael/contato → 201 Created: "Bora conversar!"', '100%')}
+${pic('request', 'POST /rafael/contato, resposta 201 Created: Bora conversar!', '100%')}
 
 ${cfg.links.map((l) => `[![${l.label}](https://img.shields.io/badge/${encodeURIComponent(l.label)}-${l.badge}?style=for-the-badge&logo=${l.logo}&logoColor=white)](${l.url})`).join('\n')}
 
