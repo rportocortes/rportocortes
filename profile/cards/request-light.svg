@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="150" viewBox="0 0 1280 150" role="img">
+<style>
+.a{animation:pop 12s infinite both;transform-box:fill-box;transform-origin:center}
+.f{animation:fade 12s infinite both}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}2.92%{opacity:1;transform:scale(1)}88.33%{opacity:1;transform:scale(1)}93.33%,100%{opacity:0;transform:scale(.2)}}
+@keyframes fade{0%{opacity:0}3.33%{opacity:1}88.33%{opacity:1}93.33%,100%{opacity:0}}
+.rq{animation:rq 12s infinite both}@keyframes rq{0%{opacity:0}2%,90%{opacity:1}95%,100%{opacity:0}}
+.ld{opacity:0;animation:ld 12s steps(1) infinite}@keyframes ld{0%,6%{opacity:0}7%,90%{opacity:1}91%,100%{opacity:0}}
+.ok{animation:ok 12s infinite both}@keyframes ok{0%,16%{opacity:0;transform:translateY(6px)}19%,90%{opacity:1;transform:translateY(0)}95%,100%{opacity:0}}
+.ty2{animation:ty2 12s steps(17) infinite}@keyframes ty2{0%,20%{width:0}34%,90%{width:193.8px}95%,100%{width:0}}
+.cu{animation:cu 1s steps(1) infinite}@keyframes cu{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rq,.ld,.ok,.ty2,.cu{animation:none!important;opacity:1!important}.ty2{width:193.8px}}
+@media (prefers-reduced-motion:reduce){.a,.f,.fl,.dr,.hl,.ln{animation:none!important;opacity:1!important}.ln{stroke-dashoffset:0!important}.sw{display:none}.ty{animation:none!important}[class^=ph]{animation:none!important}[class^=pk]{animation:none!important}.ph2{width:95.2px}.cur{animation:none!important}.tw{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="1279" height="149" rx="18" fill="#FFFFFF" stroke="#D6E2F7"/>
+<defs><clipPath id="rc"><rect class="ty2" x="268" y="90" width="0" height="30"/></clipPath></defs>
+<g class="rq" font-family="ui-monospace,'JetBrains Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="18">
+<rect x="40" y="40" width="70" height="30" rx="6" fill="#3E7BEA"/>
+<text x="75" y="61" text-anchor="middle" font-weight="700" fill="#FFFFFF" font-size="15" letter-spacing="1">POST</text>
+<text x="126" y="62" fill="#0B1B3F">/rafael/contato</text>
+<text x="307" y="62" fill="#5B6B8C" font-size="15">{ "assunto": "oportunidade" }</text></g>
+<rect x="760" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:0s" x="760" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="775" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:0.12s" x="775" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="790" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:0.24s" x="790" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="805" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:0.36s" x="805" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="820" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:0.48s" x="820" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="835" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:0.6s" x="835" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="850" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:0.72s" x="850" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="865" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:0.84s" x="865" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="880" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:0.96s" x="880" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="895" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:1.08s" x="895" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="910" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:1.2s" x="910" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/><rect x="925" y="51" width="11" height="11" rx="2" fill="#EAF1FD"/><rect class="ld" style="animation-delay:1.32s" x="925" y="51" width="11" height="11" rx="2" fill="#3E7BEA"/>
+<g class="ok" font-family="ui-monospace,'JetBrains Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="18">
+<text x="40" y="112" fill="#5B6B8C">←</text>
+<rect x="70" y="90" width="150" height="30" rx="6" fill="none" stroke="#3E7BEA"/>
+<text x="145" y="111" text-anchor="middle" font-weight="700" fill="#3E7BEA" font-size="15" letter-spacing="1">201 CREATED</text></g>
+<g clip-path="url(#rc)"><text x="268" y="112" font-family="ui-monospace,'JetBrains Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="700" fill="#0B1B3F">"Bora conversar!"</text></g>
+<rect class="cu" x="467.8" y="94" width="10" height="22" fill="#3E7BEA"/>
+
+</svg>

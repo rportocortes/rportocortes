@@ -334,10 +334,42 @@ function footer(t) {
   return frame(W, H, t, b);
 }
 
+// ---------- contact: one-line API request ----------
+function request(t) {
+  const W = 1280, H = 150, y1 = 62, y2 = 112;
+  const path = `/${cfg.shortName.toLowerCase()}/contato`;
+  const resp = '"Bora conversar!"';
+  const respX = 268, respW = r2(resp.length * 11.4);
+  let bar = '';
+  for (let i = 0; i < 12; i++) {
+    bar += `<rect x="${r2(760 + i * 15)}" y="${y1 - 11}" width="11" height="11" rx="2" fill="${t.sq[0]}"/><rect class="ld" style="animation-delay:${r2(i * 0.12)}s" x="${r2(760 + i * 15)}" y="${y1 - 11}" width="11" height="11" rx="2" fill="${t.sq[3]}"/>`;
+  }
+  const ex = `.rq{animation:rq ${LOOP}s infinite both}@keyframes rq{0%{opacity:0}2%,90%{opacity:1}95%,100%{opacity:0}}
+.ld{opacity:0;animation:ld ${LOOP}s steps(1) infinite}@keyframes ld{0%,6%{opacity:0}${r2(6 + 1)}%,90%{opacity:1}91%,100%{opacity:0}}
+.ok{animation:ok ${LOOP}s infinite both}@keyframes ok{0%,16%{opacity:0;transform:translateY(6px)}19%,90%{opacity:1;transform:translateY(0)}95%,100%{opacity:0}}
+.ty2{animation:ty2 ${LOOP}s steps(${resp.length}) infinite}@keyframes ty2{0%,20%{width:0}34%,90%{width:${respW}px}95%,100%{width:0}}
+.cu{animation:cu 1s steps(1) infinite}@keyframes cu{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rq,.ld,.ok,.ty2,.cu{animation:none!important;opacity:1!important}.ty2{width:${respW}px}}`;
+  const b = `<defs><clipPath id="rc"><rect class="ty2" x="${respX}" y="${y2 - 22}" width="0" height="30"/></clipPath></defs>
+<g class="rq" font-family="${MONO}" font-size="18">
+<rect x="40" y="${y1 - 22}" width="70" height="30" rx="6" fill="${t.sq[3]}"/>
+<text x="75" y="${y1 - 1}" text-anchor="middle" font-weight="700" fill="#FFFFFF" font-size="15" letter-spacing="1">POST</text>
+<text x="126" y="${y1}" fill="${t.text}">${esc(path)}</text>
+<text x="${r2(126 + path.length * 11 + 16)}" y="${y1}" fill="${t.sub}" font-size="15">{ "assunto": "oportunidade" }</text></g>
+${bar}
+<g class="ok" font-family="${MONO}" font-size="18">
+<text x="40" y="${y2}" fill="${t.sub}">←</text>
+<rect x="70" y="${y2 - 22}" width="150" height="30" rx="6" fill="none" stroke="${t.sq[3]}"/>
+<text x="145" y="${y2 - 1}" text-anchor="middle" font-weight="700" fill="${t.sq[3]}" font-size="15" letter-spacing="1">201 CREATED</text></g>
+<g clip-path="url(#rc)"><text x="${respX}" y="${y2}" font-family="${MONO}" font-size="19" font-weight="700" fill="${t.text}">${esc(resp)}</text></g>
+<rect class="cu" x="${r2(respX + respW + 6)}" y="${y2 - 18}" width="10" height="22" fill="${t.sq[3]}"/>`;
+  return frame(W, H, t, b, ex);
+}
+
 // ---------- write ----------
 const out = {};
 out.header = header();
-for (const [k, fn] of Object.entries({})) {
+for (const [k, fn] of Object.entries({ request })) {
   out[k] = { light: fn(T.light), dark: fn(T.dark) };
 }
 for (const [k, v] of Object.entries(out)) {
@@ -364,6 +396,8 @@ ${sections}
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
 ### Vamos conversar
+
+${pic('request', 'POST /rafael/contato → 201 Created: "Bora conversar!"', '100%')}
 
 ${cfg.links.map((l) => `[![${l.label}](https://img.shields.io/badge/${encodeURIComponent(l.label)}-${l.badge}?style=for-the-badge&logo=${l.logo}&logoColor=white)](${l.url})`).join('\n')}
 

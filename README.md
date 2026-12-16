@@ -41,6 +41,8 @@ Estudante de Análise e Desenvolvimento de Sistemas no SENAI Fatesg, com foco em
 
 ### Vamos conversar
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/request-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/request-light.svg"><img src="profile/cards/request-light.svg" width="100%" alt="POST /rafael/contato → 201 Created: "Bora conversar!""></picture>
+
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rafael-porto-543bba397)
 [![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-121318?style=for-the-badge&logo=vercel&logoColor=white)](https://rafael-porto-dev.vercel.app/)
 
