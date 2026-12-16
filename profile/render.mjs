@@ -339,6 +339,11 @@ function footer(t) {
 function contact() {
   const W = 1280, H = 440;
   const commits = (stats.find(([l]) => l === 'commits') || [0, 0])[1];
+  let dither = '';
+  for (let i = 0; i < 480; i++) {
+    const x = (i * 97) % W, y = (i * 61 + Math.floor(i / 13) * 17) % H;
+    dither += `<rect x="${x}" y="${y}" width="3" height="3" fill="#FFFFFF" fill-opacity="${(i % 3) * 0.03 + 0.03}"/>`;
+  }
   // twinkling pixel stars
   let stars = '';
   for (let i = 0; i < 70; i++) {
@@ -357,39 +362,40 @@ function contact() {
     (FONT[ch] || FONT.I).forEach((row, ry) => [...row].forEach((b, rx) => {
       if (b !== '1') return;
       const x = tx + (i * cw + rx) * (s + g), y = ty + ry * (s + g);
-      title += `<rect x="${r2(x + 3)}" y="${r2(y + 3)}" width="${s}" height="${s}" fill="#0A1640"/>`;
-      title += `<rect class="a"${d(0.3 + i * 0.07 + ry * 0.015)} x="${r2(x)}" y="${r2(y)}" width="${s}" height="${s}" fill="${ry < 3 ? '#FFFFFF' : '#BFD6FF'}"/>`;
+      title += `<rect x="${r2(x + 3)}" y="${r2(y + 3)}" width="${s}" height="${s}" fill="#0B1B3F" fill-opacity=".35"/>`;
+      title += `<rect class="a"${d(0.3 + i * 0.07 + ry * 0.015)} x="${r2(x)}" y="${r2(y)}" width="${s}" height="${s}" fill="#FFFFFF"/>`;
     }));
   });
   // countdown 9..0
   const cd = Array.from({ length: 10 }, (_, k) => 9 - k).map((n, k) => {
     const a = r2((k / 10) * 100), b = r2(((k + 1) / 10) * 100);
-    return `<text class="cd${k}" x="${W / 2 + 92}" y="${ty + 152}" font-family="${MONO}" font-size="30" font-weight="700" fill="#FFD35A">${n}</text>
+    return `<text class="cd${k}" x="${W / 2 + 92}" y="${ty + 152}" font-family="${MONO}" font-size="30" font-weight="700" fill="#0B1B3F">${n}</text>
 <style>.cd${k}{opacity:0;animation:cd${k} 10s steps(1) infinite}@keyframes cd${k}{0%{opacity:0}${a}%{opacity:1}${b}%,100%{opacity:0}}</style>`;
   }).join('');
   // scrolling pixel ground
   let ground = '';
   for (let x = -40; x < W + 40; x += 20) {
-    ground += `<rect x="${x}" y="384" width="10" height="10" fill="#3E7BEA"/><rect x="${x + 10}" y="394" width="10" height="10" fill="#3E7BEA"/>`;
+    ground += `<rect x="${x}" y="384" width="10" height="10" fill="#FFFFFF" fill-opacity=".35"/><rect x="${x + 10}" y="394" width="10" height="10" fill="#FFFFFF" fill-opacity=".2"/>`;
   }
   const ex = `.tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
 .bl{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
 .gr{animation:gr 1.6s linear infinite}@keyframes gr{to{transform:translateX(-20px)}}
 @media (prefers-reduced-motion:reduce){.tw,.bl,.gr{animation:none!important}[class^=cd]{animation:none!important}.cd9{opacity:1!important}}`;
-  const body = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1440"/><stop offset=".7" stop-color="#1C3A9E"/><stop offset="1" stop-color="#2F6CE5"/></linearGradient>
+  const body = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6CE5"/><stop offset="1" stop-color="#5E98F2"/></linearGradient>
 <clipPath id="c"><rect width="${W}" height="${H}" rx="18"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars}
-<rect y="374" width="${W}" height="${H - 374}" fill="#0B1440"/><g class="gr">${ground}</g></g>
+<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#sky)"/>${dither}${stars}
+<g class="gr">${ground}</g></g>
 <g font-family="${MONO}" font-size="16" font-weight="700" letter-spacing="2">
-<text x="48" y="50" fill="#FF6B6B">1UP</text><text x="48" y="74" fill="#FFFFFF">RAFAEL</text>
-<text x="${W / 2}" y="50" text-anchor="middle" fill="#FF6B6B">HI-SCORE</text><text x="${W / 2}" y="74" text-anchor="middle" fill="#FFFFFF">${String(commits).padStart(6, '0')}</text>
-<text x="${W - 48}" y="50" text-anchor="end" fill="#FF6B6B">2UP</text><text class="bl" x="${W - 48}" y="74" text-anchor="end" fill="#FFFFFF">VOCÊ?</text></g>
+<text x="48" y="50" fill="#0B1B3F">1UP</text><text x="48" y="74" fill="#FFFFFF">RAFAEL</text>
+<text x="${W / 2}" y="50" text-anchor="middle" fill="#0B1B3F">HI-SCORE</text><text x="${W / 2}" y="74" text-anchor="middle" fill="#FFFFFF">${String(commits).padStart(6, '0')}</text>
+<text x="${W - 48}" y="50" text-anchor="end" fill="#0B1B3F">2UP</text><text class="bl" x="${W - 48}" y="74" text-anchor="end" fill="#FFFFFF">VOCÊ?</text></g>
 ${title}
 <text x="${W / 2 - 20}" y="${ty + 152}" text-anchor="middle" font-family="${MONO}" font-size="22" font-weight="700" fill="#FFFFFF" letter-spacing="3">CONTINUE?</text>
 ${cd}
+<rect x="${W / 2 - 300}" y="${ty + 188}" width="600" height="40" rx="8" fill="#FFFFFF" fill-opacity=".14" stroke="#FFFFFF" stroke-opacity=".35"/>
 <text class="bl" x="${W / 2}" y="${ty + 214}" text-anchor="middle" font-family="${MONO}" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="3">▶ PRESS START: LINKEDIN OU PORTFÓLIO ◀</text>
-<text x="${W / 2}" y="${ty + 248}" text-anchor="middle" font-family="${MONO}" font-size="14" fill="#BFD6FF" letter-spacing="2">PLAYER 2 PROCURA-SE · BACKEND · NODE.JS · IA</text>
-<text x="${W - 48}" y="424" text-anchor="end" font-family="${MONO}" font-size="13" fill="#8DB4FF" letter-spacing="2">CREDIT 01</text>`;
+<text x="${W / 2}" y="${ty + 248}" text-anchor="middle" font-family="${MONO}" font-size="14" fill="#E3ECFF" letter-spacing="2">PLAYER 2 PROCURA-SE · BACKEND · NODE.JS · IA</text>
+<text x="${W - 48}" y="424" text-anchor="end" font-family="${MONO}" font-size="13" fill="#E3ECFF" letter-spacing="2">CREDIT 01</text>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${baseCss(ex)}${body}</svg>`;
   return { light: svg, dark: svg };
 }

@@ -31,7 +31,7 @@ Estudante de Análise e Desenvolvimento de Sistemas no SENAI Fatesg, com foco em
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="Atividade no GitHub: 169 commits, 8 PRs, 3 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="Atividade no GitHub: 163 commits, 200 PRs, 3 repos"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph-dark.svg">
