@@ -88,5 +88,21 @@
       "badge": "121318",
       "url": "https://rafael-porto-dev.vercel.app/"
     }
-  ]
+  ],
+  "hero": {
+    "badge": "Backend Developer · Node.js",
+    "name": "Rafael Porto",
+    "line1": "Software Developer · Backend ·",
+    "line1Accent": "TypeScript & Node.js",
+    "line2": "AI-Assisted Development · APIs & Integrations",
+    "typingLead": "Building ",
+    "typing": "Building with AI",
+    "tags": [
+      "TypeScript",
+      "Node.js",
+      "APIs & Integrations",
+      "AI-Assisted Dev"
+    ],
+    "accentTags": 2
+  }
 }

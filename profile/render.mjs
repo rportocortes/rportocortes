@@ -35,7 +35,7 @@ function baseCss(extra = '') {
 @keyframes pop{0%{opacity:0;transform:scale(.2)}${pct(0.35)}{opacity:1;transform:scale(1)}${pct(10.6)}{opacity:1;transform:scale(1)}${pct(11.2)},100%{opacity:0;transform:scale(.2)}}
 @keyframes fade{0%{opacity:0}${pct(0.4)}{opacity:1}${pct(10.6)}{opacity:1}${pct(11.2)},100%{opacity:0}}
 ${extra}
-@media (prefers-reduced-motion:reduce){.a,.f,.fl,.dr,.hl,.ln{animation:none!important;opacity:1!important}.ln{stroke-dashoffset:0!important}.sw{display:none}}
+@media (prefers-reduced-motion:reduce){.a,.f,.fl,.dr,.hl,.ln{animation:none!important;opacity:1!important}.ln{stroke-dashoffset:0!important}.sw{display:none}.ty{animation:none!important}.cur{animation:none!important}}
 </style>`;
 }
 const d = (s) => ` style="animation-delay:${r2(s)}s"`;
@@ -104,41 +104,45 @@ const FONT = {
 
 // ---------- 1. header (same bright blue in both themes) ----------
 function header() {
-  const W = 1280, H = 420;
-  // name grid
-  const name = cfg.shortName.toUpperCase();
-  const cols = name.length * 6 + 5, rows = 11, s = 15.5, g = 3.2;
-  const gx = r2((W - cols * (s + g) + g) / 2), gy = 52;
-  const lit = new Set();
-  [...name].forEach((ch, i) => (FONT[ch] || FONT.I).forEach((row, ry) => [...row].forEach((b, rx) => {
-    if (b === '1') lit.add(`${3 + i * 6 + rx},${2 + ry}`);
-  })));
-  let grid = '';
-  for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) {
-    const px = r2(gx + x * (s + g)), py = r2(gy + y * (s + g));
-    const on = lit.has(`${x},${y}`);
-    const noise = ((x * 73856093) ^ (y * 19349663)) % 7;
-    const op = [0.10, 0.10, 0.18, 0.10, 0.26, 0.10, 0.14][Math.abs(noise)];
-    grid += `<rect x="${px}" y="${py}" width="${s}" height="${s}" rx="3" fill="#FFFFFF" fill-opacity="${op}"/>`;
-    if (on) grid += `<rect class="a"${d(1.2 + x * 0.06 + y * 0.02)} x="${px}" y="${py}" width="${s}" height="${s}" rx="3" fill="#FFFFFF"/>`;
+  const W = 1280, H = 500;
+  const h = cfg.hero;
+  // faint pixel field on the right, fading out to the left
+  let px = '';
+  for (let x = 0; x < 26; x++) for (let y = 0; y < 22; y++) {
+    const n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+    if (n % 5 > 1) continue;
+    const op = r2(Math.max(0, (x - 6) / 20) * (0.10 + (n % 7) * 0.035));
+    if (op <= 0.01) continue;
+    px += `<rect x="${780 + x * 19}" y="${24 + y * 21}" width="15" height="15" rx="3" fill="#3E7BEA" fill-opacity="${op}"/>`;
   }
-  const gw = cols * (s + g);
-  // dither texture like the reference site
-  let dither = '';
-  for (let i = 0; i < 520; i++) {
-    const x = (i * 97) % W, y = (i * 61 + Math.floor(i / 13) * 17) % H;
-    dither += `<rect x="${x}" y="${y}" width="3" height="3" fill="#FFFFFF" fill-opacity="${(i % 3) * 0.03 + 0.03}"/>`;
-  }
-  const body = `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6CE5"/><stop offset="1" stop-color="#5E98F2"/></linearGradient>
-<linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<clipPath id="c"><rect width="${W}" height="${H}" rx="18"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#bg)"/>${dither}</g>
-${grid}
-<rect class="sw" x="${gx - 120}" y="${gy}" width="120" height="${rows * (s + g)}" fill="url(#sweep)"/>
-<text class="f"${d(2.4)} x="${W / 2}" text-anchor="middle" y="${gy + rows * (s + g) + 52}" font-family="${SANS}" font-size="30" font-weight="700" fill="#FFFFFF">${esc(cfg.role)}</text>
-<text class="f"${d(2.7)} x="${W / 2}" text-anchor="middle" y="${gy + rows * (s + g) + 88}" font-family="${MONO}" font-size="17" fill="#E3ECFF">◆ ${esc(cfg.location)}</text>`;
-  const sweep = `.sw{animation:sw ${LOOP}s infinite;opacity:0}@keyframes sw{0%,18%{opacity:0;transform:translateX(0)}20%{opacity:1}34%{opacity:1;transform:translateX(${r2(gw + 120)}px)}35%,100%{opacity:0;transform:translateX(${r2(gw + 120)}px)}}`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${baseCss(sweep)}${body}</svg>`;
+  const pillW = h.badge.length * 9.6 + 64;
+  let tx = 60;
+  const tags = h.tags.map((tg, i) => {
+    const w = tg.length * 10.2 + 40, x = tx; tx += w + 14;
+    const acc = i < h.accentTags;
+    return `<g class="f"${d(1.6 + i * 0.12)}><rect x="${x}" y="418" width="${w}" height="40" rx="20" fill="${acc ? '#0E1B3D' : '#14161C'}" stroke="${acc ? '#3E7BEA' : '#2A2E38'}"/>
+<text x="${r2(x + w / 2)}" y="444" text-anchor="middle" font-family="${MONO}" font-size="14" font-weight="700" letter-spacing="1.5" fill="${acc ? '#9CC0FF' : '#C9CED8'}">${esc(tg.toUpperCase())}</text></g>`;
+  }).join('');
+  const typeW = h.typing.length * 13.6;
+  const ex = `.ty{animation:ty ${LOOP}s steps(${h.typing.length}) infinite}@keyframes ty{0%,8%{width:0}30%,88%{width:${typeW}px}96%,100%{width:0}}
+.cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.dot{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}`;
+  const body = `<defs>
+<radialGradient id="gl" cx=".85" cy=".1" r=".7"><stop offset="0" stop-color="#1D4FC2" stop-opacity=".35"/><stop offset="1" stop-color="#1D4FC2" stop-opacity="0"/></radialGradient>
+<linearGradient id="nm" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8DB4FF"/></linearGradient>
+<clipPath id="c"><rect width="${W}" height="${H}" rx="18"/></clipPath>
+<clipPath id="tc"><rect class="ty" x="60" y="335" width="${typeW}" height="40"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="#07080C"/><rect width="${W}" height="${H}" fill="url(#gl)"/>${px}</g>
+<g class="f"${d(0.1)}><rect x="60" y="44" width="${pillW}" height="40" rx="20" fill="#14161C" stroke="#2A2E38"/>
+<circle class="dot" cx="84" cy="64" r="6" fill="#5B8DEF"/>
+<text x="102" y="69" font-family="${MONO}" font-size="14" letter-spacing="2" fill="#AEB5C2">${esc(h.badge.toUpperCase())}</text></g>
+<text class="f"${d(0.3)} x="52" y="214" font-family="${SANS}" font-size="132" font-weight="800" letter-spacing="-6" fill="url(#nm)">${esc(h.name)}</text>
+<text class="f"${d(0.6)} x="60" y="270" font-family="${SANS}" font-size="30" font-weight="700" fill="#F2F4F8">${esc(h.line1)} <tspan fill="#8DB4FF">${esc(h.line1Accent)}</tspan></text>
+<text class="f"${d(0.8)} x="60" y="310" font-family="${SANS}" font-size="24" fill="#9AA3B2">${esc(h.line2)}</text>
+<g clip-path="url(#tc)"><text x="60" y="364" font-family="${MONO}" font-size="24" font-weight="700" fill="#F2F4F8">${esc(h.typingLead)}<tspan fill="#8DB4FF">${esc(h.typing.slice(h.typingLead.length))}</tspan></text></g>
+<rect class="cur" x="${60 + typeW + 6}" y="342" width="12" height="26" fill="#8DB4FF"/>
+${tags}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${baseCss(ex)}${body}</svg>`;
   return { light: svg, dark: svg };
 }
 
@@ -289,7 +293,7 @@ function footer(t) {
 // ---------- write ----------
 const out = {};
 out.header = header();
-for (const [k, fn] of Object.entries({ about, stats: statsCard, streak })) {
+for (const [k, fn] of Object.entries({ stats: statsCard, streak })) {
   out[k] = { light: fn(T.light), dark: fn(T.dark) };
 }
 for (const [k, v] of Object.entries(out)) {
@@ -299,7 +303,7 @@ for (const [k, v] of Object.entries(out)) {
 
 const pic = (k, alt, w) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${k}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${k}-light.svg"><img src="profile/cards/${k}-light.svg" width="${w}" alt="${esc(alt)}"></picture>`;
 const sections = fs.readFileSync(P('profile/sections.md'), 'utf8').trim();
-const readme = `${pic('header', `${cfg.shortName}: ${cfg.role}, ${cfg.location}`, '100%')}
+const readme = `${pic('header', `${cfg.hero.name}: ${cfg.hero.line1} ${cfg.hero.line1Accent}. ${cfg.hero.line2}`, '100%')}
 
 ${cfg.links.map((l) => `[![${l.label}](https://img.shields.io/badge/${encodeURIComponent(l.label)}-${l.badge}?style=for-the-badge&logo=${l.logo}&logoColor=white)](${l.url})`).join('\n')}
 
@@ -308,8 +312,6 @@ ${cfg.links.map((l) => `[![${l.label}](https://img.shields.io/badge/${encodeURIC
 ${sections}
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
-
-${pic('about', cfg.about.map((a) => a.msg).join('; '), '100%')}
 
 ${pic('stats', 'Estatísticas: ' + stats.map(([l, v]) => `${v} ${l}`).join(', '), '100%')}
 
