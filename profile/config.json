@@ -4,18 +4,89 @@
   "role": "Backend Developer · TypeScript · Node.js · Python",
   "location": "Anápolis, Goiás, Brasil",
   "about": [
-    { "msg": "desenvolve APIs e integrações na Engrenagem Digital", "date": "mar 2026" },
-    { "msg": "usa LLMs e agentes de IA no desenvolvimento", "date": "2026" },
-    { "msg": "1º lugar no Startup Weekend Anápolis (AutoCare)", "date": "mai 2026" },
-    { "msg": "inicia ADS no SENAI Fatesg", "date": "set 2025" }
+    {
+      "msg": "desenvolve APIs e integrações na Engrenagem Digital",
+      "date": "mar 2026"
+    },
+    {
+      "msg": "usa LLMs e agentes de IA no desenvolvimento",
+      "date": "2026"
+    },
+    {
+      "msg": "1º lugar no Startup Weekend Anápolis (AutoCare)",
+      "date": "mai 2026"
+    },
+    {
+      "msg": "inicia ADS no SENAI Fatesg",
+      "date": "set 2025"
+    }
   ],
   "stack": [
-    ["TypeScript", "siTypescript"], ["Node.js", "siNodedotjs"], ["Python", "siPython"], ["PostgreSQL", "siPostgresql"],
-    ["MySQL", "siMysql"], ["SQLite", "siSqlite"], ["Docker", "siDocker"], ["Git", "siGit"],
-    ["GitHub", "siGithub"], ["n8n", "siN8n"], ["Claude Code", "siClaude"], ["MCP", "mcp"], ["Jira", "siJira"]
+    [
+      "TypeScript",
+      "siTypescript"
+    ],
+    [
+      "Node.js",
+      "siNodedotjs"
+    ],
+    [
+      "Python",
+      "siPython"
+    ],
+    [
+      "PostgreSQL",
+      "siPostgresql"
+    ],
+    [
+      "MySQL",
+      "siMysql"
+    ],
+    [
+      "SQLite",
+      "siSqlite"
+    ],
+    [
+      "Docker",
+      "siDocker"
+    ],
+    [
+      "Git",
+      "siGit"
+    ],
+    [
+      "GitHub",
+      "siGithub"
+    ],
+    [
+      "n8n",
+      "siN8n"
+    ],
+    [
+      "Claude Code",
+      "siClaude"
+    ],
+    [
+      "MCP",
+      "mcp"
+    ],
+    [
+      "Jira",
+      "siJira"
+    ]
   ],
   "links": [
-    { "label": "LinkedIn", "icon": "siLinkedin", "url": "https://www.linkedin.com/in/rafael-porto-543bba397" },
-    { "label": "Portfólio", "icon": "siVercel", "url": "https://rafael-porto-dev.vercel.app/" }
+    {
+      "label": "LinkedIn",
+      "logo": "linkedin",
+      "badge": "0A66C2",
+      "url": "https://www.linkedin.com/in/rafael-porto-543bba397"
+    },
+    {
+      "label": "Portfólio",
+      "logo": "vercel",
+      "badge": "121318",
+      "url": "https://rafael-porto-dev.vercel.app/"
+    }
   ]
 }

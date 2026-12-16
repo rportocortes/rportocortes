@@ -188,15 +188,15 @@ function stack(t) {
 
 // ---------- 4. stats (half) ----------
 function statsCard(t) {
-  const W = 630, H = 360, base = 300, bs = 16, bg = 3;
+  const W = 1280, H = 410, base = 350, bs = 18, bg = 4;
   let b = title(t, 32, 50, 'stats');
   const maxLog = Math.log10(Math.max(...stats.map((s) => s[1])) + 1);
   stats.forEach(([label, v], i) => {
-    const cx = 70 + i * 116;
+    const cx = 160 + i * 240;
     const n = Math.max(1, Math.round((Math.log10(v + 1) / maxLog) * 10));
     for (let k = 0; k < n; k++) {
       for (let c = 0; c < 3; c++) {
-        b += `<rect class="dr"${d(0.2 + i * 0.25 + k * 0.08)} x="${cx - 28 + c * (bs + bg)}" y="${base - (k + 1) * (bs + bg)}" width="${bs}" height="${bs}" rx="3" fill="${t.sq[Math.min(4, 1 + Math.floor(k / 3))]}"/>`;
+        b += `<rect class="dr"${d(0.2 + i * 0.25 + k * 0.08)} x="${cx - 33 + c * (bs + bg)}" y="${base - (k + 1) * (bs + bg)}" width="${bs}" height="${bs}" rx="3" fill="${t.sq[Math.min(4, 1 + Math.floor(k / 3))]}"/>`;
       }
     }
     b += `<text class="f"${d(0.6 + i * 0.25 + n * 0.08)} x="${cx}" y="${base - n * (bs + bg) - 12}" text-anchor="middle" font-family="${MONO}" font-size="22" font-weight="700" fill="${t.text}">${v}</text>
@@ -289,39 +289,32 @@ function footer(t) {
 // ---------- write ----------
 const out = {};
 out.header = header();
-for (const [k, fn] of Object.entries({ about, stack, stats: statsCard, languages, streak, footer })) {
+for (const [k, fn] of Object.entries({ about, stats: statsCard, streak })) {
   out[k] = { light: fn(T.light), dark: fn(T.dark) };
 }
-cfg.links.forEach((l, i) => { out[`link-${i}`] = { light: linkCard(T.light, l), dark: linkCard(T.dark, l) }; });
 for (const [k, v] of Object.entries(out)) {
   fs.writeFileSync(P(`profile/cards/${k}-light.svg`), v.light);
   fs.writeFileSync(P(`profile/cards/${k}-dark.svg`), v.dark);
 }
 
 const pic = (k, alt, w) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${k}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${k}-light.svg"><img src="profile/cards/${k}-light.svg" width="${w}" alt="${esc(alt)}"></picture>`;
-const readme = `<div align="center">
+const sections = fs.readFileSync(P('profile/sections.md'), 'utf8').trim();
+const readme = `${pic('header', `${cfg.shortName}: ${cfg.role}, ${cfg.location}`, '100%')}
 
-${pic('header', `${cfg.shortName}: ${cfg.role}, ${cfg.location}`, '100%')}
+${cfg.links.map((l) => `[![${l.label}](https://img.shields.io/badge/${encodeURIComponent(l.label)}-${l.badge}?style=for-the-badge&logo=${l.logo}&logoColor=white)](${l.url})`).join('\n')}
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+${sections}
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
 
 ${pic('about', cfg.about.map((a) => a.msg).join('; '), '100%')}
 
-${pic('stack', 'Stack: ' + cfg.stack.map((s) => s[0]).join(', '), '100%')}
-
-${pic('stats', 'Estatísticas: ' + stats.map(([l, v]) => `${v} ${l}`).join(', '), '49%')} ${pic('languages', 'Linguagens', '49%')}
+${pic('stats', 'Estatísticas: ' + stats.map(([l, v]) => `${v} ${l}`).join(', '), '100%')}
 
 ${pic('streak', 'Contribuições no último ano', '100%')}
-
-${cfg.links.map((l, i) => `<a href="${l.url}">${pic(`link-${i}`, l.label, '23%')}</a>`).join(' ')}
-
-${pic('footer', 'git push origin main: Everything up-to-date', '100%')}
-
-</div>
 `;
 fs.writeFileSync(P('README.md'), readme);
 
-// local preview at GitHub README width
-const prev = (mode, bg) => `<div style="background:${bg};padding:24px;width:830px"><h3 style="font-family:sans-serif;color:${mode === 'dark' ? '#fff' : '#000'}">${mode}</h3>${readme
-  .replace(/<picture>.*?<\/picture>/gs, (m) => m.match(new RegExp(`srcset="([^"]*-${mode}\\.svg)"`)) ? `<img src="${m.match(new RegExp(`srcset="([^"]*-${mode}\\.svg)"`))[1]}" width="${m.match(/width="([^"]*)"/)[1]}" style="margin:4px 0">` : m)
-  .replace(/<\/?div[^>]*>/g, '')}</div>`;
-fs.writeFileSync(P('preview.html'), `<!doctype html><meta charset="utf-8"><title>Prévia do perfil</title><body style="margin:0;display:flex;gap:0;flex-wrap:wrap">${prev('dark', '#0d1117')}${prev('light', '#ffffff')}</body>`);
 console.log('cards:', Object.keys(out).length * 2, 'real data:', real);

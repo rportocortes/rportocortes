@@ -1,0 +1,26 @@
+### Sobre
+
+Estudante de Análise e Desenvolvimento de Sistemas no SENAI Fatesg, com foco em desenvolvimento Back-End com **TypeScript, Node.js e Python**. Atuo na Engrenagem Digital desde março de 2026, desenvolvendo e sustentando aplicações SaaS, implementando funcionalidades, corrigindo bugs e construindo APIs e integrações entre sistemas. Utilizo LLMs e agentes de IA no dia a dia para otimizar processos e auxiliar no desenvolvimento de software.
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+### Destaque
+
+- **Startup Weekend Anápolis:** 1º lugar com o time da AutoCare, uma solução de manutenção preventiva de veículos. Contribuí com a validação da ideia, o desenvolvimento do MVP e a apresentação do projeto em 72 horas de imersão ([ver post no LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7457610548852035584/)).
+- **Desenvolvimento com IA:** na Engrenagem Digital, trabalho com soluções de inteligência artificial e com o desenvolvimento e a manutenção de automações.
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+### Linguagens e ferramentas
+
+<img src="https://skillicons.dev/icons?i=ts,nodejs,python,postgres,mysql,sqlite,docker,git,github&theme=dark" alt="TypeScript, Node.js, Python, PostgreSQL, MySQL, SQLite, Docker, Git e GitHub" /><br/><img src="./assets/stack-extra.svg" height="48" alt="n8n, Claude Code, MCP e Jira" />
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+### Com o que trabalho
+
+- **Back-end:** TypeScript, Node.js, Python, REST APIs
+- **Bancos de dados:** SQL, PostgreSQL, MySQL, SQLite
+- **Ferramentas:** Docker, Git, GitHub, n8n, Jira
+- **IA:** LLMs, Arquitetura de Agentes de IA, Agent Harness, Spec-Driven Development, Claude Code, MCP
+- **Práticas:** SOLID, Scrum, Kanban
