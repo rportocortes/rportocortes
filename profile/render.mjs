@@ -35,7 +35,7 @@ function baseCss(extra = '') {
 @keyframes pop{0%{opacity:0;transform:scale(.2)}${pct(0.35)}{opacity:1;transform:scale(1)}${pct(10.6)}{opacity:1;transform:scale(1)}${pct(11.2)},100%{opacity:0;transform:scale(.2)}}
 @keyframes fade{0%{opacity:0}${pct(0.4)}{opacity:1}${pct(10.6)}{opacity:1}${pct(11.2)},100%{opacity:0}}
 ${extra}
-@media (prefers-reduced-motion:reduce){.a,.f,.fl,.dr,.hl,.ln{animation:none!important;opacity:1!important}.ln{stroke-dashoffset:0!important}.sw{display:none}.ty{animation:none!important}.cur{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.a,.f,.fl,.dr,.hl,.ln{animation:none!important;opacity:1!important}.ln{stroke-dashoffset:0!important}.sw{display:none}.ty{animation:none!important}.cur{animation:none!important}.tw{animation:none!important}}
 </style>`;
 }
 const d = (s) => ` style="animation-delay:${r2(s)}s"`;
@@ -104,43 +104,69 @@ const FONT = {
 
 // ---------- 1. header (same bright blue in both themes) ----------
 function header() {
-  const W = 1280, H = 500;
+  const W = 1280, H = 540;
   const h = cfg.hero;
-  // faint pixel field on the right, fading out to the left
-  let px = '';
-  for (let x = 0; x < 26; x++) for (let y = 0; y < 22; y++) {
-    const n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
-    if (n % 5 > 1) continue;
-    const op = r2(Math.max(0, (x - 6) / 20) * (0.10 + (n % 7) * 0.035));
-    if (op <= 0.01) continue;
-    px += `<rect x="${780 + x * 19}" y="${24 + y * 21}" width="15" height="15" rx="3" fill="#3E7BEA" fill-opacity="${op}"/>`;
+  // dither texture
+  let dither = '';
+  for (let i = 0; i < 560; i++) {
+    const x = (i * 97) % W, y = (i * 61 + Math.floor(i / 13) * 17) % H;
+    dither += `<rect x="${x}" y="${y}" width="3" height="3" fill="#FFFFFF" fill-opacity="${(i % 3) * 0.03 + 0.03}"/>`;
+  }
+  // pixel name grid
+  const name = cfg.shortName.toUpperCase();
+  const cols = name.length * 6 + 5, rows = 11, s = 14, g = 3;
+  const gx = 60, gy = 108;
+  const lit = new Set();
+  [...name].forEach((ch, i) => (FONT[ch] || FONT.I).forEach((row, ry) => [...row].forEach((b, rx) => {
+    if (b === '1') lit.add(`${3 + i * 6 + rx},${2 + ry}`);
+  })));
+  let grid = '';
+  for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) {
+    const px = gx + x * (s + g), py = gy + y * (s + g);
+    const noise = Math.abs(((x * 73856093) ^ (y * 19349663)) % 7);
+    const op = [0.10, 0.10, 0.18, 0.10, 0.26, 0.10, 0.14][noise];
+    grid += `<rect x="${px}" y="${py}" width="${s}" height="${s}" rx="3" fill="#FFFFFF" fill-opacity="${op}"/>`;
+    if (lit.has(`${x},${y}`)) grid += `<rect class="a"${d(0.6 + x * 0.05 + y * 0.02)} x="${px}" y="${py}" width="${s}" height="${s}" rx="3" fill="#FFFFFF"/>`;
+  }
+  const gw = cols * (s + g), gh = rows * (s + g);
+  // pixel field on the right
+  let field = '';
+  for (let x = 0; x < 22; x++) for (let y = 0; y < 24; y++) {
+    const n = ((x * 2654435761) ^ (y * 40503)) >>> 0;
+    if (n % 4 > 1) continue;
+    const op = r2(Math.max(0, (x - 3) / 19) * (0.08 + (n % 5) * 0.05));
+    if (op <= 0.02) continue;
+    field += `<rect class="tw"${d((n % 40) / 10)} x="${860 + x * 19}" y="${20 + y * 21}" width="15" height="15" rx="3" fill="#FFFFFF" fill-opacity="${op}"/>`;
   }
   const pillW = h.badge.length * 9.6 + 64;
   let tx = 60;
   const tags = h.tags.map((tg, i) => {
     const w = tg.length * 10.2 + 40, x = tx; tx += w + 14;
     const acc = i < h.accentTags;
-    return `<g class="f"${d(1.6 + i * 0.12)}><rect x="${x}" y="418" width="${w}" height="40" rx="20" fill="${acc ? '#0E1B3D' : '#14161C'}" stroke="${acc ? '#3E7BEA' : '#2A2E38'}"/>
-<text x="${r2(x + w / 2)}" y="444" text-anchor="middle" font-family="${MONO}" font-size="14" font-weight="700" letter-spacing="1.5" fill="${acc ? '#9CC0FF' : '#C9CED8'}">${esc(tg.toUpperCase())}</text></g>`;
+    return `<g class="f"${d(2.2 + i * 0.12)}><rect x="${x}" y="468" width="${w}" height="40" rx="8" fill="${acc ? '#FFFFFF' : '#FFFFFF'}" fill-opacity="${acc ? 1 : 0.14}" stroke="#FFFFFF" stroke-opacity="${acc ? 1 : 0.35}"/>
+<text x="${r2(x + w / 2)}" y="494" text-anchor="middle" font-family="${MONO}" font-size="14" font-weight="700" letter-spacing="1.5" fill="${acc ? '#1D4FC2' : '#FFFFFF'}">${esc(tg.toUpperCase())}</text></g>`;
   }).join('');
   const typeW = h.typing.length * 13.6;
-  const ex = `.ty{animation:ty ${LOOP}s steps(${h.typing.length}) infinite}@keyframes ty{0%,8%{width:0}30%,88%{width:${typeW}px}96%,100%{width:0}}
+  const ex = `.ty{animation:ty ${LOOP}s steps(${h.typing.length}) infinite}@keyframes ty{0%,14%{width:0}34%,88%{width:${typeW}px}96%,100%{width:0}}
 .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-.dot{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}`;
-  const body = `<defs>
-<radialGradient id="gl" cx=".85" cy=".1" r=".7"><stop offset="0" stop-color="#1D4FC2" stop-opacity=".35"/><stop offset="1" stop-color="#1D4FC2" stop-opacity="0"/></radialGradient>
-<linearGradient id="nm" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8DB4FF"/></linearGradient>
+.dot{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
+.tw{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.sw{animation:sw ${LOOP}s infinite;opacity:0}@keyframes sw{0%,18%{opacity:0;transform:translateX(0)}20%{opacity:1}34%{opacity:1;transform:translateX(${r2(gw + 120)}px)}35%,100%{opacity:0;transform:translateX(${r2(gw + 120)}px)}}`;
+  const body = `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6CE5"/><stop offset="1" stop-color="#5E98F2"/></linearGradient>
+<linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="c"><rect width="${W}" height="${H}" rx="18"/></clipPath>
-<clipPath id="tc"><rect class="ty" x="60" y="335" width="${typeW}" height="40"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="#07080C"/><rect width="${W}" height="${H}" fill="url(#gl)"/>${px}</g>
-<g class="f"${d(0.1)}><rect x="60" y="44" width="${pillW}" height="40" rx="20" fill="#14161C" stroke="#2A2E38"/>
-<circle class="dot" cx="84" cy="64" r="6" fill="#5B8DEF"/>
-<text x="102" y="69" font-family="${MONO}" font-size="14" letter-spacing="2" fill="#AEB5C2">${esc(h.badge.toUpperCase())}</text></g>
-<text class="f"${d(0.3)} x="52" y="214" font-family="${SANS}" font-size="132" font-weight="800" letter-spacing="-6" fill="url(#nm)">${esc(h.name)}</text>
-<text class="f"${d(0.6)} x="60" y="270" font-family="${SANS}" font-size="30" font-weight="700" fill="#F2F4F8">${esc(h.line1)} <tspan fill="#8DB4FF">${esc(h.line1Accent)}</tspan></text>
-<text class="f"${d(0.8)} x="60" y="310" font-family="${SANS}" font-size="24" fill="#9AA3B2">${esc(h.line2)}</text>
-<g clip-path="url(#tc)"><text x="60" y="364" font-family="${MONO}" font-size="24" font-weight="700" fill="#F2F4F8">${esc(h.typingLead)}<tspan fill="#8DB4FF">${esc(h.typing.slice(h.typingLead.length))}</tspan></text></g>
-<rect class="cur" x="${60 + typeW + 6}" y="342" width="12" height="26" fill="#8DB4FF"/>
+<clipPath id="gc"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}"/></clipPath>
+<clipPath id="tc"><rect class="ty" x="60" y="394" width="${typeW}" height="40"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#bg)"/>${dither}${field}</g>
+<g class="f"${d(0.1)}><rect x="60" y="40" width="${pillW}" height="40" rx="8" fill="#FFFFFF" fill-opacity=".14" stroke="#FFFFFF" stroke-opacity=".35"/>
+<rect class="dot" x="78" y="54" width="12" height="12" rx="2" fill="#FFFFFF"/>
+<text x="102" y="65" font-family="${MONO}" font-size="14" letter-spacing="2" fill="#FFFFFF">${esc(h.badge.toUpperCase())}</text></g>
+${grid}
+<g clip-path="url(#gc)"><rect class="sw" x="${gx - 120}" y="${gy}" width="120" height="${gh}" fill="url(#sweep)"/></g>
+<text class="f"${d(1.6)} x="60" y="342" font-family="${SANS}" font-size="30" font-weight="700" fill="#FFFFFF">${esc(h.line1)} <tspan fill="#0B1B3F">${esc(h.line1Accent)}</tspan></text>
+<text class="f"${d(1.8)} x="60" y="378" font-family="${SANS}" font-size="22" fill="#E3ECFF">${esc(h.line2)}</text>
+<g clip-path="url(#tc)"><text x="60" y="428" font-family="${MONO}" font-size="24" font-weight="700" fill="#FFFFFF">${esc(h.typingLead)}<tspan fill="#0B1B3F">${esc(h.typing.slice(h.typingLead.length))}</tspan></text></g>
+<rect class="cur" x="${60 + typeW + 6}" y="406" width="12" height="26" fill="#FFFFFF"/>
 ${tags}`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${baseCss(ex)}${body}</svg>`;
   return { light: svg, dark: svg };
@@ -293,7 +319,7 @@ function footer(t) {
 // ---------- write ----------
 const out = {};
 out.header = header();
-for (const [k, fn] of Object.entries({ stats: statsCard, streak })) {
+for (const [k, fn] of Object.entries({ stats: statsCard })) {
   out[k] = { light: fn(T.light), dark: fn(T.dark) };
 }
 for (const [k, v] of Object.entries(out)) {
@@ -315,7 +341,11 @@ ${sections}
 
 ${pic('stats', 'Estatísticas: ' + stats.map(([l, v]) => `${v} ${l}`).join(', '), '100%')}
 
-${pic('streak', 'Contribuições no último ano', '100%')}
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/pacman-contribution-graph.svg">
+  <img alt="Gráfico de contribuições do GitHub com o Pac-Man" src="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/pacman-contribution-graph.svg">
+</picture>
 `;
 fs.writeFileSync(P('README.md'), readme);
 

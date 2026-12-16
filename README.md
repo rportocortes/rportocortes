@@ -34,6 +34,10 @@ Estudante de Análise e Desenvolvimento de Sistemas no SENAI Fatesg, com foco em
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="Estatísticas: 165 commits, 8 PRs, 0 issues, 0 stars, 3 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="Estatísticas: 163 commits, 200 PRs, 0 issues, 0 stars, 3 repos"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribuições no último ano"></picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph.svg">
+  <img alt="Gráfico de contribuições do GitHub com o Pac-Man" src="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph.svg">
+</picture>
