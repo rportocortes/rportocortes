@@ -1,8 +1,5 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Rafael Porto: Software Developer · Backend · TypeScript &amp; Node.js. AI-Assisted Development · APIs &amp; Integrations"></picture>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rafael-porto-543bba397)
-[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-121318?style=for-the-badge&logo=vercel&logoColor=white)](https://rafael-porto-dev.vercel.app/)
-
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
 ### Sobre
@@ -34,10 +31,19 @@ Estudante de Análise e Desenvolvimento de Sistemas no SENAI Fatesg, com foco em
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="Atividade no GitHub: 168 commits, 8 PRs, 3 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="Atividade no GitHub: 163 commits, 200 PRs, 3 repos"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph.svg">
   <img alt="Gráfico de contribuições do GitHub com o Pac-Man" src="https://raw.githubusercontent.com/rportocortes/rportocortes/output/pacman-contribution-graph.svg">
 </picture>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+### Vamos conversar
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rafael-porto-543bba397)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-121318?style=for-the-badge&logo=vercel&logoColor=white)](https://rafael-porto-dev.vercel.app/)
+
+<a href="https://www.linkedin.com/in/rafael-porto-543bba397"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-light.svg"><img src="profile/cards/contact-light.svg" width="100%" alt="Tela de arcade: Vamos conversar? Continue? Press start: LinkedIn ou Portfólio"></picture></a>
