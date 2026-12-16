@@ -3,24 +3,24 @@
     .comet{animation:run 3.2s cubic-bezier(.45,0,.55,1) infinite}
     @keyframes run{0%{transform:translateX(-260px)}100%{transform:translateX(1200px)}}
     .core{animation:glow 3.2s linear infinite}
-    @keyframes glow{0%,38%{fill:#30363d;r:2.5}46%{fill:#cfe0ff;r:3.5}56%,100%{fill:#30363d;r:2.5}}
+    @keyframes glow{0%,38%{fill:#2F6CE5;r:2.5}46%{fill:#FFFFFF;r:3.5}56%,100%{fill:#2F6CE5;r:2.5}}
     .halo{animation:halo 3.2s linear infinite;opacity:0}
     @keyframes halo{0%,38%{opacity:0}46%{opacity:.9}58%,100%{opacity:0}}
     @media (prefers-reduced-motion:reduce){.comet,.core,.halo{animation:none}}
   </style>
   <defs>
     <linearGradient id="g" x1="0" x2="1">
-      <stop offset="0" stop-color="#5B8DEF" stop-opacity="0"/>
-      <stop offset=".75" stop-color="#7EA9F3" stop-opacity=".9"/>
-      <stop offset=".9" stop-color="#DCE8FF"/>
-      <stop offset="1" stop-color="#5B8DEF" stop-opacity="0"/>
+      <stop offset="0" stop-color="#2F6CE5" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#5E98F2" stop-opacity=".95"/>
+      <stop offset=".9" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#2F6CE5" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="h"><stop offset="0" stop-color="#7EA9F3" stop-opacity=".8"/><stop offset="1" stop-color="#7EA9F3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="h"><stop offset="0" stop-color="#5E98F2" stop-opacity=".9"/><stop offset="1" stop-color="#2F6CE5" stop-opacity="0"/></radialGradient>
     <clipPath id="c"><rect width="1200" height="24"/></clipPath>
   </defs>
-  <line x1="0" y1="12" x2="1200" y2="12" stroke="#30363d"/>
+  <line x1="0" y1="12" x2="1200" y2="12" stroke="#2F6CE5" stroke-opacity=".45"/>
   <g clip-path="url(#c)"><rect class="comet" x="0" y="11" width="260" height="2" rx="1" fill="url(#g)"/></g>
   <circle class="halo" cx="600" cy="12" r="10" fill="url(#h)"/>
-  <rect x="595" y="7" width="10" height="10" rx="1.5" transform="rotate(45 600 12)" fill="#0d1117" stroke="#30363d"/>
-  <circle class="core" cx="600" cy="12" r="2.5" fill="#30363d"/>
+  <rect x="595" y="7" width="10" height="10" rx="1.5" transform="rotate(45 600 12)" fill="#0d1117" stroke="#2F6CE5"/>
+  <circle class="core" cx="600" cy="12" r="2.5" fill="#2F6CE5"/>
 </svg>
